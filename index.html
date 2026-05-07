@@ -22,6 +22,8 @@
 <body>
     <div id="player"></div>
     <script>
+        window.currentTimeMs = 0;
+        
         const params = new URLSearchParams(window.location.search);
         const videoId = params.get('id') || 'dQw4w9WgXcQ';
         
@@ -45,8 +47,17 @@
                     playlist: videoId
                 },
                 events: {
-                    onReady: (e) => { e.target.playVideo(); },
-                    onError: (e) => { console.log('YT Error: ' + e.data); }
+                    onReady: function(e) {
+                        e.target.playVideo();
+                        setInterval(function() {
+                            try {
+                                window.currentTimeMs = e.target.getCurrentTime() * 1000;
+                            } catch(err) {}
+                        }, 200);
+                    },
+                    onError: function(e) {
+                        console.log('YT Error: ' + e.data);
+                    }
                 }
             });
         }
