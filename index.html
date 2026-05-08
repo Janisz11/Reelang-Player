@@ -44,11 +44,16 @@
                     rel: 0,
                     modestbranding: 1,
                     loop: 1,
-                    playlist: videoId
+                    playlist: videoId,
+                    mute: 1
                 },
                 events: {
                     onReady: function(e) {
+                        e.target.mute();
                         e.target.playVideo();
+                        setTimeout(function() {
+                            e.target.unMute();
+                        }, 500);
                         setInterval(function() {
                             try {
                                 window.currentTimeMs = e.target.getCurrentTime() * 1000;
@@ -60,6 +65,7 @@
                     }
                 }
             });
+            window.player = player;
         }
     </script>
 </body>
