@@ -23,6 +23,7 @@
     <div id="player"></div>
     <script>
         window.currentTimeMs = 0;
+        window.playerReady = false;
         
         const params = new URLSearchParams(window.location.search);
         const videoId = params.get('id') || 'dQw4w9WgXcQ';
@@ -38,7 +39,7 @@
                 height: '100%',
                 videoId: videoId,
                 playerVars: {
-                    autoplay: 1,
+                    autoplay: 0,
                     controls: 0,
                     playsinline: 1,
                     rel: 0,
@@ -49,11 +50,10 @@
                 },
                 events: {
                     onReady: function(e) {
+                        window.playerReady = true;
+                        window.player = player;
                         e.target.mute();
-                        e.target.playVideo();
-                        setTimeout(function() {
-                            e.target.unMute();
-                        }, 500);
+                        
                         setInterval(function() {
                             try {
                                 window.currentTimeMs = e.target.getCurrentTime() * 1000;
